@@ -1,0 +1,21 @@
+# deps / caches
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# local env & secrets
+.env
+.env.*
+*.key
+*.pem
+
+# local work dirs
+tmp/
+work/
+outputs/
+output/
+.tmp-*/
+*.log

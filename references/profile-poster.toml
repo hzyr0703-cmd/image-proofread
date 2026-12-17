@@ -1,0 +1,19 @@
+# 口径：海报 / 单页视觉
+# 文字量少、字号大、设计师主导，排版细节让位于合规与硬伤
+
+name = "海报单页"
+note = "文字量少；合规与硬伤优先，排版细节仅提示"
+
+[severity]
+SPACE-001 = "info"
+WIDTH-001 = "minor"
+DUP-001 = "minor"
+NUM-003 = "info"
+DATE-001 = "major"
+LEX-007 = "info"
+LEX-008 = "info"
+
+[suppress]
+minor_group_threshold = 3
+
+whitelist = ['数据来源[:：]']

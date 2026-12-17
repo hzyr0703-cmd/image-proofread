@@ -1,0 +1,282 @@
+# image-proofread 机械规则库
+# 约定：本文件只放"知识"（什么算错、正确写法、来源），
+#       "策略"（某客户/载体下降到什么级别）放 references/profile-*.toml。
+# severity: blocker（阻塞发布） / major（应改） / minor（建议） / info（待确认）
+# 注意：正则一律用 TOML 单引号字面量，避免反斜杠被转义。
+
+schema = "image-proofread/rules/1"
+version = "2.0.0"
+
+# ── §1 易错词：音近字 / 漏字（作者错字，来自实战沉淀） ──────────────
+[[rule]]
+id = "LEX-001"
+type = "lexeme"
+severity = "blocker"
+correct = "磨底"
+wrong = ["摩底"]
+message = "音近字误写，应为「磨底」"
+source = "客户实战 · 南方基金收益日历长图"
+
+[[rule]]
+id = "LEX-002"
+type = "lexeme"
+severity = "blocker"
+correct = "触底"
+wrong = ["触低"]
+message = "音近字误写，应为「触底」"
+source = "客户实战 · 南方基金收益日历长图"
+
+[[rule]]
+id = "LEX-003"
+type = "lexeme"
+severity = "blocker"
+correct = "微盘"
+wrong = ["微磐"]
+message = "音近字误写，应为「微盘」"
+source = "客户实战 · 市场播报长图"
+
+[[rule]]
+id = "LEX-004"
+type = "lexeme"
+severity = "blocker"
+correct = "再平衡"
+wrong = ["在平衡"]
+message = "音近字误写，应为「再平衡」"
+source = "客户实战 · 市场播报长图"
+
+[[rule]]
+id = "LEX-005"
+type = "lexeme"
+severity = "blocker"
+correct = "杠铃策略"
+wrong = ["杠铃略"]
+message = "漏字，应为「杠铃策略」"
+source = "客户实战 · 市场播报长图"
+
+[[rule]]
+id = "LEX-006"
+type = "lexeme"
+severity = "blocker"
+correct = "含权仓位"
+wrong = ["含权位"]
+message = "漏字，应为「含权仓位」"
+source = "客户实战 · 市场播报长图"
+
+[[rule]]
+id = "LEX-007"
+type = "lexeme"
+severity = "minor"
+correct = "二永债"
+wrong = ["二永"]
+message = "疑似漏字（若表内已定义简称可忽略）"
+source = "客户实战"
+
+[[rule]]
+id = "LEX-008"
+type = "lexeme"
+severity = "minor"
+correct = "光互联"
+wrong = ["光互"]
+message = "疑似漏字（若为整段缩略语可忽略）"
+source = "客户实战"
+
+[[rule]]
+id = "LEX-009"
+type = "lexeme"
+severity = "blocker"
+correct = "市盈率"
+wrong = ["市赢率"]
+message = "专有名词误写，应为「市盈率」"
+source = "通用金融术语"
+
+[[rule]]
+id = "LEX-010"
+type = "lexeme"
+severity = "blocker"
+correct = "权益"
+wrong = ["权立", "权溢"]
+message = "专有名词误写，应为「权益」"
+source = "通用金融术语"
+
+[[rule]]
+id = "LEX-011"
+type = "lexeme"
+severity = "blocker"
+correct = "回撤"
+wrong = ["回澈", "回彻"]
+message = "专有名词误写，应为「回撤」"
+source = "通用金融术语"
+
+[[rule]]
+id = "LEX-012"
+type = "lexeme"
+severity = "major"
+correct = "账户"
+wrong = ["帐户"]
+message = "异形词，统一用「账户」"
+source = "通用规范"
+
+[[rule]]
+id = "LEX-013"
+type = "lexeme"
+severity = "blocker"
+correct = "拨付"
+wrong = ["拔付"]
+message = "形近字误写，应为「拨付」"
+source = "通用金融术语"
+
+[[rule]]
+id = "LEX-014"
+type = "lexeme"
+severity = "major"
+correct = "未来"
+wrong = ["末来"]
+message = "形近字误写，应为「未来」"
+source = "通用"
+
+[[rule]]
+id = "LEX-015"
+type = "lexeme"
+severity = "major"
+correct = "已经"
+wrong = ["己经"]
+message = "形近字误写，应为「已经」"
+source = "通用"
+
+# ── §2 标点：括号配对 ────────────────────────────────────────────
+[[rule]]
+id = "PAIR-001"
+type = "bracket"
+severity = "blocker"
+pairs = [["（", "）"], ["(", ")"], ["“", "”"], ["‘", "’"], ["《", "》"], ["【", "】"], ["「", "」"], ["〔", "〕"]]
+message = "括号/引号必须成对"
+source = "GB/T 15834-2011 · 客户实战（(FOF) 缺右括号）"
+
+# ── §2 标点：全半角混用 ─────────────────────────────────────────
+[[rule]]
+id = "WIDTH-001"
+type = "width_mix"
+severity = "major"
+half_to_full = [",", ".", ";", ":", "?", "!", "(", ")"]
+message = "中文语境应使用全角标点"
+source = "GB/T 15834-2011 / W3C clreq"
+
+# ── §3 空格 ────────────────────────────────────────────────────
+[[rule]]
+id = "SPACE-001"
+type = "cjk_latin_space"
+severity = "minor"
+# 日期整体视为原子单位，不在其前后加空格（否则每条日期区间都成噪声）
+allow_patterns = ['[A-H]股', '\d+\s*[%％‰]', 'T\+\d', '[A-Za-z]+/[A-Za-z]+', '://', '[A-Za-z]\.com', '\d{4}[.\-/]\d{1,2}[.\-/]\d{1,2}']
+message = "中英文/数字之间建议加空格（按载体口径可降至 info）"
+source = "客户实战 · 公众号惯例常不加"
+
+[[rule]]
+id = "SPACE-002"
+type = "regex"
+severity = "major"
+pattern = '[\u4e00-\u9fa5][ \t]+[，。；：？！、]'
+message = "中文标点前不应有空格"
+suggest = "删除标点前空格"
+
+# ── §3 日期格式 ────────────────────────────────────────────────
+[[rule]]
+id = "DATE-001"
+type = "date_sep"
+severity = "major"
+message = "同图内日期分隔符需统一（. / - / 年月日 三选一）"
+source = "客户实战"
+
+# ── §1 重复字 ──────────────────────────────────────────────────
+[[rule]]
+id = "DUP-001"
+type = "repeat_char"
+severity = "major"
+whitelist = ["常常", "渐渐", "看看", "刚刚", "仅仅", "天天", "略略", "稍稍", "慢慢", "处处", "人人", "多多", "一一", "种种"]
+message = "连续重复字/词，疑似多打字"
+
+# ── §4 残留与占位符 ────────────────────────────────────────────
+[[rule]]
+id = "RES-001"
+type = "residue"
+severity = "major"
+patterns = ["TODO", "XXX+", "【待补】", "＿＿+", '筛选标准[:：][ \t]*(?=\n|$)', '\{\{[^}]*\}\}']
+
+# ── §1 全角数字 ────────────────────────────────────────────────
+[[rule]]
+id = "NUM-001"
+type = "fullwidth_digit"
+severity = "major"
+
+# ── §5 数量/倍数表述 ───────────────────────────────────────────
+[[rule]]
+id = "NUM-002"
+type = "regex"
+severity = "major"
+pattern = '(降低|减少|下降|下滑)了?\s*(?:\d+(?:\.\d+)?|[两二三四五六七八九十几数])\s*倍'
+message = "「降低 N 倍」不合规范，应用百分比或分数"
+suggest = "改为「降低 X%」或「降至原来的 1/N」"
+
+[[rule]]
+id = "NUM-003"
+type = "regex"
+severity = "info"
+pattern = '\d+(\.\d+)?\s*(至|到|-|~|—)\s*\d+(\.\d+)?\s*%'
+message = "区间符号混用检查：同图请统一「至 / - / ~」"
+
+[[rule]]
+id = "NUM-004"
+type = "regex"
+severity = "info"
+pattern = '\d+(\.\d+)?\s*个?百分点'
+message = "「百分点」与「%」易混，确认表述是否指差值"
+
+# ── §6 合规：禁用表述（词面层 L1） ──────────────────────────────
+[[rule]]
+id = "CMP-001"
+type = "comply"
+severity = "blocker"
+terms = ["保本", "稳赚", "无风险", "确定性收益", "保证收益", "保收益"]
+exceptions = ["不保本", "不承诺保本", "非保本"]
+message = "合规禁用：承诺本金/收益"
+source = "基金宣传推介材料合规要求（条款映射需法务确认）"
+
+[[rule]]
+id = "CMP-002"
+type = "comply"
+severity = "blocker"
+terms = ["必涨", "必跌", "抄底良机", "最佳配置时点", "最赚钱", "稳赢"]
+message = "合规禁用：绝对化判断/择时承诺"
+
+[[rule]]
+id = "CMP-003"
+type = "comply"
+severity = "blocker"
+terms = ["跑赢大盘", "超越同类", "业绩第一", "排名第一", "冠军"]
+message = "合规禁用：绝对化比较；如为客观排名需给统计口径与区间"
+
+[[rule]]
+id = "CMP-004"
+type = "regex"
+severity = "blocker"
+pattern = '(?:\d+(?:\.\d+)?\s*%\s*(?:建仓|止盈|止损))|(?:(?:建仓|止盈|止损)\s*[：:]?\s*\d+(?:\.\d+)?\s*%)'
+message = "合规禁用：具体买卖点位"
+
+[[rule]]
+id = "CMP-005"
+type = "regex"
+severity = "major"
+pattern = '(过往|历史)业绩(?![^。\n]{0,40}(不预示|不代表|不保证))'
+message = "提及过往业绩须同版附「过往业绩不预示未来表现」类风险提示"
+
+# ── §4 OCR 混淆（高信号模式，避免噪声） ─────────────────────────
+[[rule]]
+id = "OCR-001"
+type = "ocr_neighbor"
+severity = "minor"
+
+# ── §1 术语一致性（需用户提供 glossary.tsv，无则空跑） ───────────
+[[rule]]
+id = "TERM-001"
+type = "glossary_alias"
+severity = "minor"

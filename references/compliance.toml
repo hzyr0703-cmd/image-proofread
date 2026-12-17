@@ -1,0 +1,148 @@
+# 合规断言清单（L1 词面 / L2 结构 / L3 语境 / L4 程序）
+#
+# 设计原则：
+#   1. 每条都是「可判定的断言」，不是散文提醒——能回答 是/否 + 给出位置。
+#   2. 本文件只产「疑似」结论，不产法律结论。条款映射须法务签字后启用（见 locked）。
+#   3. 法条引用保持范围级，不写具体条号，避免版本变动导致误引。
+#
+# severity: blocker（阻塞发布） / major（应改） / info（提示人工确认）
+
+schema = "image-proofread/compliance/1"
+version = "2.0.0"
+locked = true   # 未经法务确认前，条款映射字段不启用
+disclaimer = "本清单用于发布前自查，不构成法律意见；最终以法务/合规审核为准。"
+
+# ── L1 词面：绝对化、承诺性、诱导性表述 ─────────────────────────
+[[assertion]]
+id = "CMP-L1-001"
+level = "L1"
+severity = "blocker"
+assert = "不出现承诺本金或收益的表述"
+look_for = ["保本", "稳赚", "无风险", "保证收益", "确定性收益", "零风险"]
+how = "词面匹配 + 人工确认是否属引用监管原文的豁免语境"
+
+[[assertion]]
+id = "CMP-L1-002"
+level = "L1"
+severity = "blocker"
+assert = "不出现绝对化判断与择时承诺"
+look_for = ["必涨", "必跌", "抄底良机", "最佳配置时点", "稳赢", "最赚钱"]
+how = "词面匹配"
+
+[[assertion]]
+id = "CMP-L1-003"
+level = "L1"
+severity = "blocker"
+assert = "不出现绝对化业绩比较（除非给出客观统计口径、区间与来源）"
+look_for = ["跑赢大盘", "超越同类", "第一", "冠军", "业绩领先"]
+how = "词面匹配；若同版给出排名机构、样本数、截止日期，则降为 info"
+
+[[assertion]]
+id = "CMP-L1-004"
+level = "L1"
+severity = "blocker"
+assert = "不出现具体买卖点位或操作指令"
+look_for = ["建仓 X%", "止盈 X%", "止损 X%", "买入", "卖出", "加仓"]
+how = "正则 + 语境确认（描述历史操作 vs 建议当前操作）"
+
+[[assertion]]
+id = "CMP-L1-005"
+level = "L1"
+severity = "major"
+assert = "不推荐具体个股"
+how = "若出现个股名称，确认是否为指数成分说明/免责引用"
+
+# ── L2 结构：风险提示的形态是否成立 ────────────────────────────
+[[assertion]]
+id = "CMP-L2-001"
+level = "L2"
+severity = "blocker"
+assert = "存在风险提示段落"
+how = "图内存在独立段落，含「过往业绩不预示未来表现」「投资有风险」类表述"
+
+[[assertion]]
+id = "CMP-L2-002"
+level = "L2"
+severity = "blocker"
+assert = "风险提示独立成段、未被折叠进正文或脚注小字"
+how = "段落边界清晰；与正文同版；字号不小于正文的 70%（人工目视）"
+
+[[assertion]]
+id = "CMP-L2-003"
+level = "L2"
+severity = "blocker"
+assert = "风险提示未被裁切、遮挡或超出画布"
+how = "检查底部安全边距与图层遮挡（见 layout-defects.md clip/overlap）"
+
+[[assertion]]
+id = "CMP-L2-004"
+level = "L2"
+severity = "major"
+assert = "同一组图的风险提示口径一致（多图时逐图检查）"
+how = "跨图比对风险提示文本与位置"
+
+# ── L3 语境：业绩表述是否可支撑 ───────────────────────────────
+[[assertion]]
+id = "CMP-L3-001"
+level = "L3"
+severity = "blocker"
+assert = "提及过往业绩时，同版存在「不预示未来」类风险提示"
+how = "两句在同一画布内；距离不跨越独立模块"
+
+[[assertion]]
+id = "CMP-L3-002"
+level = "L3"
+severity = "major"
+assert = "业绩数据给出统计区间与基准"
+how = "收益率旁有区间（如「近一年」「2025.01.01-2026.10.31」）与业绩比较基准"
+
+[[assertion]]
+id = "CMP-L3-003"
+level = "L3"
+severity = "major"
+assert = "排名/回撤等比较类数据给出可比口径"
+how = "注明同类基金数量、评级机构、统计区间"
+
+[[assertion]]
+id = "CMP-L3-004"
+level = "L3"
+severity = "major"
+assert = "不使用未来收益暗示性表述"
+look_for = ["预计收益", "目标收益", "年化可达", "稳定回报"]
+how = "词面 + 语境"
+
+[[assertion]]
+id = "CMP-L3-005"
+level = "L3"
+severity = "info"
+assert = "涨跌颜色符合 A 股规范（涨红跌绿）且与正负号一致"
+how = "目视比对数字正负与颜色；红绿不可反置"
+
+# ── L4 程序：来源、日期、审批 ─────────────────────────────────
+[[assertion]]
+id = "CMP-L4-001"
+level = "L4"
+severity = "blocker"
+assert = "存在数据来源标注，且含来源机构与统计截止日期"
+how = "形如「数据来源：Wind，2026.08.03」；缺机构或缺日期均判不符"
+
+[[assertion]]
+id = "CMP-L4-002"
+level = "L4"
+severity = "major"
+assert = "净值/收益数据的日期与标注的「截至」日期一致"
+how = "逐项比对图内日期与文字标注"
+
+[[assertion]]
+id = "CMP-L4-003"
+level = "L4"
+severity = "info"
+assert = "基金全称、代码、A/C 类成对出现且与要素表一致"
+how = "与对照稿/要素表比对"
+
+[[assertion]]
+id = "CMP-L4-004"
+level = "L4"
+severity = "info"
+assert = "材料版本号/审批标识（如适用）完整"
+how = "按客户内部规范确认，无规范则跳过"

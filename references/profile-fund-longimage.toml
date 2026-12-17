@@ -1,0 +1,22 @@
+# 口径：基金投教长图（收益日历 / 周报 / 市场播报 / 产品海报）
+# 正式对外发布物料，标点与合规从严；中英空格保留为建议级（不阻塞）
+
+name = "基金投教长图"
+note = "对外发布物料：合规与标点从严，排版类建议不阻塞发布"
+
+[severity]
+SPACE-001 = "minor"
+WIDTH-001 = "major"
+DUP-001 = "major"
+LEX-007 = "info"      # 「二永」在投教文本中常作简称
+LEX-008 = "info"
+
+[suppress]
+minor_group_threshold = 8
+
+whitelist = [
+  '数据来源[:：]',
+  'Wind',
+  '沪深300',
+  '中债[-—]',
+]

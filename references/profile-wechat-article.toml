@@ -1,0 +1,15 @@
+# 口径：公众号图文（配图 / 长图）
+# 公众号排版惯例：中英文之间常不加空格，故降至 info，避免噪声淹没真问题
+
+name = "公众号图文"
+note = "公众号排版惯例不加中英空格；标点错误仍按应改处理"
+
+[severity]
+SPACE-001 = "info"
+WIDTH-001 = "minor"
+NUM-001 = "major"
+
+[suppress]
+minor_group_threshold = 5
+
+whitelist = ['数据来源[:：]', 'Wind']
